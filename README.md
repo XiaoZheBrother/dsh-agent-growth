@@ -264,3 +264,7 @@ CLI 不执行模型任务。DSH profile 内安装的包不一定把 `dsh-growth`
 通用成长插件负责校验和保存这些选择，不自行联网或启动额外循环。搭配 [B 站工作台 v0.3.0](https://github.com/XiaoZheBrother/dsh-bilibili-dafeiyu/releases/tag/v0.3.0)，现有探索调度会遵守等待与结束、识别新资料、保留原有额度及去重。其他采集器需要自行消费 attention；单独安装成长插件不等于所有外部调度自动支持收尾。
 
 设计参考 [Surfcore 目的机制](https://github.com/Mieksido/surfcore/blob/main/docs/guides/PURPOSE_OUTREACH.md)，未复制源码或运行其调度。历史记录只追加，不因结束兴趣而删除。
+
+### 自主提出试验
+
+角色可以从正在持续关注的兴趣里主动提出实验，由宿主处理提案和预算授权。
