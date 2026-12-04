@@ -1,6 +1,6 @@
 {
   "name": "dsh-agent-growth",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "让你的大肥鱼 / Agent 从真实素材中学习、自主关注、复盘作品并积累可追溯记忆；适用于 DeepSeek Harness，可自定义角色。",
   "type": "module",
   "main": "index.js",

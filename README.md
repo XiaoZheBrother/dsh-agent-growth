@@ -8,6 +8,10 @@ A DeepSeek Harness (DSH) plugin for evidence-based agent learning, reflection, p
 
 [Agent 快速接入 / Agent quickstart](docs/agent-guide.md) · [文档索引 / llms.txt](llms.txt) · [发行版本 / Releases](https://github.com/XiaoZheBrother/dsh-agent-growth/releases)
 
+## 本版更新 · v0.3.1
+
+成长任务可以独立选择模型线路，沿用同一队列处理学习、复盘和探索。接入其他模型时，在宿主注册对应 provider，再配置 `autoRouteSettings`（开关 JSON 的绝对路径）、`autoRouteFlag`（布尔字段名）、`autoRouteProvider` 与 `autoRouteModel`。可通过工作台提交自主研究提案并保留任务来源。
+
 ## 什么时候选这个插件？ / Choose a plugin
 
 | 你的任务 / Task | 选择的插件 / Plugin |
@@ -38,7 +42,7 @@ A DeepSeek Harness (DSH) plugin for evidence-based agent learning, reflection, p
 
 [English](README.en.md) · [下载安装包](https://github.com/XiaoZheBrother/dsh-agent-growth/releases) · [反馈问题](https://github.com/XiaoZheBrother/dsh-agent-growth/issues)
 
-**当前为 v0.3.0 实验版。** 自动模型调用默认关闭；不自动发布视频、发送评论、安装其他插件或修改人设。
+**当前为 v0.3.1 实验版。** 自动模型调用默认关闭；不自动发布视频、发送评论、安装其他插件或修改人设。
 
 ## 能做什么
 
