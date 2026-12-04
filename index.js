@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { join, isAbsolute } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import z from '@deepseek-ai/schemastery'
@@ -14,6 +15,8 @@ export const name='agent-growth'
 export const inject=['tools','agents','agentDefaultModel']
 export const Config=z.object({
   dataDir:z.string().default(''),inboxDir:z.string().default(''),autoRun:z.boolean().default(false),
+  autoRouteSettings:z.string().default(''),autoRouteFlag:z.string().default(''),
+  autoRouteProvider:z.string().default(''),autoRouteModel:z.string().default(''),
   persona:z.string().default('An honest learning assistant.'),timeZone:z.string().default('UTC'),
   dailyBudget:z.number().default(5),timeoutSeconds:z.number().default(300),pollSeconds:z.number().default(1800),
   memoryReview:z.boolean().default(true),
@@ -46,7 +49,20 @@ export function workerTools(store,lease) {
   ]
 }
 
-export async function runOne(ctx,store,persona,signal) {
+export function growthSelection(ctx,config={}) {
+  if (config.autoRouteSettings) {
+    if (!isAbsolute(config.autoRouteSettings)) throw Error('Expected absolute route settings path')
+    const enabled=JSON.parse(readFileSync(config.autoRouteSettings,'utf8').replace(/^\uFEFF/,''))[config.autoRouteFlag]
+    if (typeof enabled!=='boolean') throw Error('Automatic model setting unavailable')
+    if (enabled) {
+      if (!config.autoRouteProvider || !config.autoRouteModel) throw Error('Automatic model route incomplete')
+      return {provider:config.autoRouteProvider,model:config.autoRouteModel,reasoningEffort:'low'}
+    }
+  }
+  return ctx.agentDefaultModel.currentSelection()
+}
+
+export async function runOne(ctx,store,persona,signal,config={}) {
   const sessionId=`growth-${randomUUID()}`
   const lease=store.claim(sessionId)
   if(!lease) return {ran:false}
@@ -65,7 +81,7 @@ export async function runOne(ctx,store,persona,signal) {
   // Creation also observes abort before publishing its scope.
   cancelled.catch(()=>{})
   try {
-    const selection=ctx.agentDefaultModel.currentSelection()
+    const selection=growthSelection(ctx,config)
     handle=await ctx.agents.create({sessionId,meta:{cwd:process.cwd()},signal:controller.signal,
       agentOptions:{provider:selection.provider,model:selection.model},
       setup(agentCtx) {
@@ -117,7 +133,7 @@ export function apply(ctx,config) {
     running=(async()=>{
       lastImport=importInbox(store,config.inboxDir)
       if(config.memoryReview) {queueMemoryReview(store);queueExperienceReviews(store)}
-      if(config.autoRun) return runOne(ctx,store,config.persona,shutdown.signal)
+      if(config.autoRun) return runOne(ctx,store,config.persona,shutdown.signal,config)
     })().catch(error=>{lastImport=[{error:error.message}]}).finally(()=>{running=null})
   }
   const timer=setInterval(tick,config.pollSeconds*1000)
