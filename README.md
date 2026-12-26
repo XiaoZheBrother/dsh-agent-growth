@@ -2,7 +2,9 @@
 
 让大肥鱼或你的 Agent 把读过的材料、做过的事变成有出处的记忆。遇到新证据时，她可以修改或停用一条经验，原文和历次判断都能回查。
 
-[下载 v0.3.1](https://github.com/XiaoZheBrother/dsh-agent-growth/releases/tag/v0.3.1) · [工具与参数](docs/agent-guide.md) · [配置示例](examples/plugin.patch.yml) · [文档索引](llms.txt)
+[npm 0.3.2](https://www.npmjs.com/package/@xiaozhebrother/dsh-agent-growth) · [工具与参数](docs/agent-guide.md) · [配置示例](examples/plugin.patch.yml) · [文档索引](llms.txt)
+
+> 从旧版迁移时，先等任务结束，停用并移除同一 profile 中的无作用域旧包。沿用原来的 `DSH_HOME` 和数据目录，避免重复加载。
 
 | 想做什么 | 从这里开始 |
 | --- | --- |
@@ -12,10 +14,10 @@
 
 ## 先跑一条示例
 
-1. 准备 Node.js 22.19+ 和已配置模型的 DeepSeek Harness（DSH，已验证 0.2.1-rc.5）。下载发行包，在平时使用的 `DSH_HOME` 和 profile 中安装。
+1. 准备 Node.js 22.19+ 和已配置模型的 DeepSeek Harness（DSH，已验证 0.2.1-rc.5）。在平时使用的 `DSH_HOME` 和 profile 中安装。
 
    ```powershell
-   dsh plugin --profile web add "C:/Downloads/dsh-agent-growth-0.3.1.tgz"
+   dsh plugin --profile web add "@xiaozhebrother/dsh-agent-growth@0.3.2"
    ```
 
 2. 复制[示例配置](examples/plugin.patch.yml)，把 `inboxDir` 改成已建好的收件目录绝对路径，按需设置 `dataDir` 和 `persona`。放入 `learning.json`，先保留 `autoRun: false`。停止原实例后，用 `dsh web --patch "C:/agent-growth/growth.patch.yml"` 加载你的配置。

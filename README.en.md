@@ -12,21 +12,21 @@ Let your Dafeiyu / Agent learn from experience and build traceable memories.
 
 A growth plugin born from the “筱哲的大肥鱼” local AI-character pilot: learn from real material, develop content ideas, reflect on published work and retain traceable memories. Bring your own character; no particular persona or account is required. The configured model writes the observations; this plugin supplies sources, schedules work and checks persistence.
 
-**0.2.0 is an experimental local package.** Requires Node >=22.19 and DSH **0.2.1-rc.5**. Do not infer compatibility with other DSH releases. Automatic model calls are off by default. The plugin does not publish videos, send comments, install software, or alter persona files.
+Requires Node >=22.19 and DSH **0.2.1-rc.5**. Do not infer compatibility with other DSH releases. Automatic model calls are off by default. The plugin does not publish videos, send comments, install software, or alter persona files.
 
 ## Install and remove
 
-Install the locally built archive through the official DSH CLI:
+Install from npm in your existing DSH profile. Stop and remove any unscoped copy before switching.
 
 ```sh
-dsh plugin --profile web add /absolute/path/dsh-agent-growth-0.3.0.tgz
+dsh plugin --profile web add "@xiaozhebrother/dsh-agent-growth@0.3.2"
 ```
 
 Restart DSH. The main conversation gains `agent_growth_status` and `agent_growth_recall`, both read-only. No browser interface is included in this version.
 
 Configure the `agent-growth` entry using a patch like `examples/plugin.patch.yml`. Use a new inbox directory containing only files intended for model processing. Set `autoRun: true` when ready to allow paid model calls. Native background Agents follow the host's selected provider/model; no second API key or hardcoded model endpoint is required. Set `persona` explicitly; no personal persona or memories are bundled.
 
-Remove with `dsh plugin --profile web remove dsh-agent-growth`, then restart. Local data is retained under `$DSH_HOME/agent-growth`; removal never deletes memories or an external inbox. `dataDir` can override this with an absolute path. Do not share one data directory between unrelated users/personas.
+Remove with `dsh plugin --profile web remove @xiaozhebrother/dsh-agent-growth`, then restart. Local data is retained under `$DSH_HOME/agent-growth`; removal never deletes memories or an external inbox. `dataDir` can override this with an absolute path. Do not share one data directory between unrelated users/personas.
 
 ## Inputs and adapters
 
